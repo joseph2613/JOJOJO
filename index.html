@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph Elec Toulouse</title>
+<meta name="description" content="Joseph Elec, électricien à Toulouse (31200) : installation neuve, rénovation électrique, domotique et locaux professionnels autour de Toulouse Est. Devis au 05 36 49 12 34.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE artisan haut de gamme qui travaille avec des architectes : net, calme, sûr de lui
+   IDEA la maison pilotée : on allume les pièces comme avec une installation domotique
+   PICTURE une villa contemporaine au crépuscule, pièces cliquables qui s'allument, câble cuivre qui court
+   COLOUR graphite profond, blanc, cuivre (la couleur du fil électrique) comme seul accent
+   TYPE Sora 800 pour les titres, Inter pour le texte
+   LAYOUT hero graphite pleine largeur : titre en haut, villa large dessous ; téléphone : titre, villa, boutons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14161b,#eceef2);--soft:light-dark(#5b616e,#a2a8b5);--card:light-dark(#f4f5f7,#181b21);--line:light-dark(#e4e6ea,#262a33);--gr:#14171d;--gr2:#1c2029;--cu:#d8743a;--cu2:#f39a5f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.025em;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,72px);font-weight:800;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,48px);font-weight:800;text-wrap:balance}
+h3{font-size:21px;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(56px,7vw,112px);padding-inline:max(5vw,16px)}
+.lead{color:var(--soft);font-size:18px;max-width:36em;margin:14px 0 0}
+.tbc{border-bottom:2px dotted var(--cu);cursor:help}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.cu{background:var(--cu);color:#fff}
+.btn.cu:hover{background:var(--cu2)}
+.btn.line{border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+:focus-visible{outline:3px solid var(--cu2);outline-offset:3px}
+nav{position:sticky;top:0;z-index:30;background:rgba(20,23,29,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;padding:12px max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font:700 19px Sora,sans-serif}
+.mono{flex:none;width:36px;height:36px;border-radius:10px;background:var(--cu);display:grid;place-items:center;font:800 15px Sora,sans-serif;color:#fff}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:#c9ced8;font-size:15px}
+nav ul a:hover{color:#fff}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 500px at 80% 110%,#3a2416 0%,transparent 60%),var(--gr);min-height:min(100svh,940px);display:flex;align-items:flex-end;padding:120px max(5vw,16px) 64px}
+.hero .wrap{width:100%}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease}
+.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.12) translate(1%,1%)}to{transform:scale(1) translate(0,0)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,16,20,.88) 0%,rgba(14,16,20,.55) 45%,rgba(14,16,20,.1) 100%),linear-gradient(0deg,rgba(14,16,20,.85) 0%,transparent 45%)}
+.flash{position:absolute;inset:0;background:#0b0c0f;z-index:2;pointer-events:none;animation:on 1.3s steps(1,end) forwards}
+@keyframes on{0%{opacity:1}30%{opacity:.35}38%{opacity:1}52%{opacity:.2}60%{opacity:.85}72%{opacity:0}100%{opacity:0;visibility:hidden}}
+.hin{position:relative;z-index:3}
+.rise{opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.dots{display:flex;gap:8px;margin-top:34px}
+.dots button{width:34px;height:4px;border:0;border-radius:4px;background:rgba(255,255,255,.3);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button::after{content:"";position:absolute;inset:0;background:var(--cu2);transform:scaleX(0);transform-origin:left}
+.dots button.on::after{animation:bar 6s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.down{position:absolute;z-index:3;left:50%;bottom:22px;width:28px;height:44px;border:2px solid rgba(255,255,255,.5);border-radius:16px;transform:translateX(-50%)}
+.down span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.6s infinite}
+@keyframes sc{60%{transform:translateY(12px);opacity:0}}
+.stats div{background:rgba(28,32,41,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#e5c3ad;background:rgba(216,116,58,.14);border:1px solid rgba(216,116,58,.35);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--cu2);box-shadow:0 0 0 4px rgba(243,154,95,.25);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(243,154,95,0)}}
+.hero p.lead{color:#b7bdc9}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border-radius:18px;overflow:hidden}
+.stats div{background:var(--gr2);padding:20px 18px}
+.stats b{display:block;font:800 clamp(26px,3vw,36px) Sora,sans-serif;white-space:nowrap;color:#fff}
+.stats span{font-size:14px;color:#9ea5b3}
+.villa{position:relative;margin-top:28px;height:clamp(300px,40vw,500px)}
+.villa svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+g.room{cursor:pointer}
+.hint{position:absolute;right:0;top:8px;z-index:1;font-size:14px;color:#c9ced8;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hint button{font:600 14px Inter,sans-serif;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:38px}
+.flow{stroke-dasharray:6 18;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.marq{background:var(--cu);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font:700 18px Sora,sans-serif}
+.marq div{display:inline-flex;gap:40px;padding-right:40px;animation:marq 30s linear infinite}
+.marq span::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-left:40px;vertical-align:middle;opacity:.6}
+@keyframes marq{to{transform:translateX(-100%)}}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:36px}
+.tabs button{font:600 15px Inter,sans-serif;padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:46px;transition:all .2s}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin-top:22px;background:var(--card);border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.panel .txt{padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:center}
+.panel ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:10px}
+.panel li{display:flex;gap:12px;align-items:flex-start}
+.panel li::before{content:"";flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%;background:var(--cu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10 3 3 5-6' stroke='white' stroke-width='2.2' fill='none'/%3E%3C/svg%3E")}
+.pic{position:relative;min-height:340px;background:var(--gr);overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s,transform .6s}
+.ph.in{opacity:1}
+.proj:hover .ph{transform:scale(1.04)}
+.tag{z-index:1;position:absolute;left:14px;bottom:14px;font-size:13px;background:rgba(20,23,29,.75);color:#fff;padding:6px 12px;border-radius:999px}
+.fade{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.trust div{background:var(--bg);padding:26px max(2vw,16px);display:flex;gap:14px;align-items:flex-start}
+.trust .ico{background:color-mix(in srgb,var(--cu) 14%,var(--bg))}
+.trust b{display:block;font:700 16px Sora,sans-serif}
+.trust span{font-size:14px;color:var(--soft)}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px)}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font:600 17px Sora,sans-serif;padding:16px 0;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:400 22px Inter,sans-serif;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--cu);color:#fff}
+.faq details p{margin:0 0 16px;color:var(--soft);max-width:60ch}
+.reviews{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.score{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:18px}
+.score b{font:800 clamp(56px,8vw,88px)/1 Sora,sans-serif}
+.stars{color:var(--cu);font-size:26px;letter-spacing:2px}
+.score small{display:block;color:var(--soft);font-size:15px;width:100%}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,48px);position:relative}
+.quote::before{content:"“";position:absolute;top:-6px;left:28px;font:800 110px/1 Sora,sans-serif;color:var(--cu);opacity:.35}
+.quote p{font:600 clamp(20px,2.2vw,26px)/1.35 Sora,sans-serif;letter-spacing:-.01em;margin:22px 0 22px}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--cu);color:#fff;display:grid;place-items:center;font:700 16px Sora,sans-serif}
+.who small{display:block;color:var(--soft);font-size:14px}
+.gl{display:inline-block;margin-top:18px;color:var(--cu);font-weight:600}
+.brands{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:28px;color:var(--soft);font:700 18px Sora,sans-serif}
+.brands small{font:500 14px Inter,sans-serif;width:100%}
+.dark{background:var(--gr);color:#fff}
+.dark .lead{color:#b7bdc9}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+.arrows button:hover{background:rgba(255,255,255,.1)}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:12px;scrollbar-width:thin}
+.proj{flex:0 0 min(420px,82vw);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:var(--gr2);border:1px solid rgba(255,255,255,.08)}
+.proj .pic{min-height:280px;background:#0c0e12}
+.proj .pic svg{transition:transform .6s}
+.proj:hover .pic svg{transform:scale(1.04)}
+.proj .b{padding:22px}
+.proj .b p{margin:6px 0 0;color:#9ea5b3;font-size:15px}
+.chip{display:inline-block;font-size:13px;color:var(--cu2);border:1px solid rgba(243,154,95,.4);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:40px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--cu);color:#fff;font:800 19px Sora,sans-serif;margin-bottom:18px}
+.steps p{color:var(--soft);margin:8px 0 0}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.coords{display:grid;gap:14px;margin-top:28px}
+.coords a,.coords div{display:flex;align-items:center;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;text-decoration:none;background:var(--bg)}
+.coords small{display:block;color:var(--soft);font-size:13px}
+.coords b{font-weight:600;overflow-wrap:anywhere}
+.ico{flex:none;width:42px;height:42px;border-radius:12px;background:var(--card);display:grid;place-items:center}
+.ico svg{width:20px;height:20px}
+.zone{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.zone span{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--card)}
+form.f{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.5vw,40px);display:grid;gap:16px;align-content:start}
+.f h3{font-size:24px}
+.types{display:flex;flex-wrap:wrap;gap:8px}
+.types input{position:absolute;opacity:0}
+.types label{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;min-height:44px;display:flex;align-items:center}
+.types input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.types input:focus-visible+label{outline:3px solid var(--cu2)}
+.fl{display:grid;gap:6px;font-weight:500;font-size:15px}
+.fl input,.fl textarea{font:16px Inter,sans-serif;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:100%}
+.fl textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{display:none;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--cu) 16%,var(--bg));margin:0}
+footer{background:var(--gr);color:#9ea5b3;padding:36px max(5vw,16px) 100px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#fff}
+.mock{color:#7d8492;margin-top:12px}
+.bopen{position:fixed;right:20px;bottom:20px;z-index:40;height:60px;padding:0 22px 0 18px;border-radius:999px;background:var(--cu);color:#fff;border:0;cursor:pointer;box-shadow:0 10px 30px rgba(216,116,58,.45);display:flex;align-items:center;gap:10px;font:600 15px Inter,sans-serif}
+.bopen svg{width:24px;height:24px}
+.bot{position:fixed;right:20px;bottom:92px;z-index:41;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));background:var(--bg);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.97);pointer-events:none;visibility:hidden;transition:all .25s}
+.bot.on{opacity:1;transform:none;pointer-events:auto;visibility:visible}
+.bot header{background:var(--gr);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.bot header div{margin-right:auto}
+.bot header small{display:block;color:#9ea5b3;font-size:13px}
+.bot header small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#45c46b;margin-right:6px}
+.bot header button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;width:44px;height:44px}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:85%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.45;animation:fade .3s}
+.m.b{background:var(--card);align-self:flex-start;border-bottom-left-radius:6px}
+.m.u{background:var(--cu);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
+.typing{display:inline-flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.3}}
+.chips{display:flex;gap:6px;padding:0 16px 12px;flex-wrap:wrap}
+.chips button{font:500 14px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;cursor:pointer;min-height:38px}
+.bot form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.bot form input{flex:1;font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink)}
+.bot form button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--cu);color:#fff;cursor:pointer;font-size:18px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.flash{display:none}html{scroll-behavior:auto}}
+@media(max-width:900px){.reviews{grid-template-columns:minmax(0,1fr)}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .top,.panel,.contact,.faq{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}nav ul{display:none}}
+@media(max-width:600px){.trust{grid-template-columns:minmax(0,1fr)}.steps,.two{grid-template-columns:minmax(0,1fr)}.stats b{font-size:24px}.stats div{padding:14px 12px}.bopen span{display:none}.bopen{padding:0 18px}.hint{position:static;margin-bottom:8px}.hero{padding-top:100px;padding-bottom:84px}.down{display:none}.pic{min-height:260px}}
+.spot{position:fixed;left:0;top:0;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;pointer-events:none;z-index:60;background:radial-gradient(circle,rgba(243,154,95,.16) 0%,rgba(216,116,58,.07) 35%,transparent 68%);opacity:0;transition:opacity .4s,width .3s,height .3s,margin .3s;will-change:transform}
+.spot.on{opacity:1}
+.spot.big{width:300px;height:300px;margin:-150px 0 0 -150px}
+.glow{position:relative}
+.glow::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:radial-gradient(220px circle at var(--mx,-999px) var(--my,-999px),#ffb27f 0%,rgba(216,116,58,.55) 35%,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3;opacity:0;transition:opacity .35s}
+body.glowon .glow::after{opacity:1}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.spot,.glow::after{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="mono">JE</span>Joseph Elec</a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#realisations">Réalisations</a></li>
+      <li><a href="#avis">Avis</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn cu" href="tel:+33536491234">05 36 49 12 34</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="slides" id="slides" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="wrap hin">
+    <div class="top">
+      <div>
+        <span class="kicker rise" style="--d:.9s"><i></i>Électricien à Toulouse depuis 2010</span>
+        <h1 class="rise" style="--d:1.05s">Une électricité sur mesure, pensée comme votre maison.</h1>
+        <p class="lead rise" style="--d:1.2s">Installation neuve, rénovation et domotique pour les particuliers, les architectes et les locaux professionnels de l'est toulousain.</p>
+        <div class="cta rise" style="--d:1.35s">
+          <a class="btn cu" href="#contact">Demander un devis</a>
+          <a class="btn line" href="tel:+33639981234">Appeler Joseph</a>
+        </div>
+      </div>
+      <div class="stats rise" style="--d:1.5s">
+        <div><b>18</b><span>chantiers d'architectes</span></div>
+        <div><b>15</b><span>ans de métier</span></div>
+        <div><b>5,0 ★</b><span>avis clients</span></div>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <a class="down" href="#essai" aria-label="Descendre"><span></span></a>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="m1"></div><div id="m2"></div></div>
+
+<section class="band dark" id="essai">
+  <div class="wrap">
+    <h2>Essayez la domotique</h2>
+    <p class="lead">Touchez une pièce pour l'allumer, comme avec une installation pilotée par Joseph.</p>
+    <div class="villa">
+      <div class="hint"><button type="button" id="allOn">Tout allumer</button></div>
+      <svg id="villa" aria-label="Villa dont on peut allumer les pièces"></svg>
+    </div>
+  </div>
+</section>
+
+<div class="trust" id="trust"></div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <h2>Ce que Joseph fait pour vous</h2>
+    <p class="lead">Un seul interlocuteur, de l'étude du plan à la mise en service.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+</section>
+
+<section class="band dark" id="realisations">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Des chantiers menés avec des architectes</h2>
+        <p class="lead">Quelques projets types : lieux d'accueil, cabinets médicaux, villas contemporaines.</p>
+      </div>
+      <div class="arrows"><button type="button" id="prev" aria-label="Précédent">←</button><button type="button" id="next" aria-label="Suivant">→</button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0"></div>
+  </div>
+</section>
+
+<section class="band" id="avis">
+  <div class="wrap reviews">
+    <div>
+      <h2>Ce que disent ses clients</h2>
+      <div class="score"><b>5,0</b><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><small>Note moyenne (exemple)</small></div>
+      <div class="brands"><small>Matériel posé</small><span>Hager</span><span>Legrand</span><span>Thermor</span><span>Arnould</span></div>
+    </div>
+    <figure class="quote" style="margin:0">
+      <p>Intervention rapide et soignée, tout a été expliqué clairement. Je recommande sans hésiter.</p>
+      <figcaption class="who"><span class="av">CL</span><span><b>Client exemple</b><small>Avis de démonstration</small></span></figcaption>
+      <a class="gl" href="#contact">Laisser un avis →</a>
+    </figure>
+  </div>
+</section>
+
+<section class="band" id="methode" style="padding-top:0">
+  <div class="wrap">
+    <h2>Comment ça se passe</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap faq">
+    <div>
+      <h2>Questions fréquentes</h2>
+      <p class="lead">Une autre question ? L'assistant en bas à droite répond tout de suite, ou appelez le 05 36 49 12 34.</p>
+    </div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="band" id="contact" style="padding-top:0">
+  <div class="wrap contact">
+    <div>
+      <h2>Parlons de votre projet</h2>
+      <p class="lead">Un appel, un message ou le formulaire : Joseph vous répond et passe voir le chantier.</p>
+      <div class="coords">
+        <a href="tel:+33536491234"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2 1a11 11 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2" fill="#d8743a"/></svg></span><span><small>Bureau</small><b>05 36 49 12 34</b></span></a>
+        <a href="tel:+33639981234"><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2" fill="#d8743a"/></svg></span><span><small>Portable</small><b>06 39 98 12 34</b></span></a>
+        <a href="mailto:contact@joseph-elec.fr"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="#d8743a"/><path d="m3 6 9 7 9-7" stroke="#fff" stroke-width="1.6" fill="none"/></svg></span><span><small>E-mail</small><b>contact@joseph-elec.fr</b></span></a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Toulouse"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12" fill="#d8743a"/><circle cx="12" cy="10" r="2.5" fill="#fff"/></svg></span><span><small>Adresse · voir l'itinéraire</small><b>12 rue de l'Exemple, 31200 Toulouse</b></span></a>
+      </div>
+      <div class="coords" style="margin-top:14px"><div><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#d8743a"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2" fill="none"/></svg></span><span><small>Horaires</small><b>Lundi au vendredi, 8 h – 18 h</b></span></div></div>
+      <div class="zone" id="zone" title="Zone à confirmer avec Joseph"></div>
+    </div>
+    <form class="f" id="devis">
+      <h3>Demande de devis</h3>
+      <div class="types" id="types"></div>
+      <div class="two">
+        <label class="fl" for="f-nom">Nom<input id="f-nom" required autocomplete="name"></label>
+        <label class="fl" for="f-tel">Téléphone<input id="f-tel" type="tel" required autocomplete="tel"></label>
+      </div>
+      <label class="fl" for="f-msg">Votre projet<textarea id="f-msg" placeholder="Ex. : rénovation complète d'une maison de 110 m² à Toulouse"></textarea></label>
+      <button class="btn cu" type="submit">Envoyer ma demande</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><b>Joseph Elec</b> · 12 rue de l'Exemple, 31200 Toulouse · 05 36 49 12 34</span>
+    <span>© 2026 Joseph Elec · SIRET à compléter</span>
+  </div>
+  <div class="wrap mock">Site de démonstration Joseph Elec. Coordonnées, chiffres et avis fictifs, donnés à titre d'exemple. Photos d'illustration Unsplash.</div>
+</footer>
+
+<button class="bopen" id="bopen" aria-label="Ouvrir l'assistant"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H9l-5 4z" fill="#fff"/></svg><span>Une question ?</span></button>
+<div class="bot" id="bot" role="dialog" aria-label="Assistant Joseph Elec">
+  <header><span class="mono">JE</span><div><b>Assistant Joseph Elec</b><small>Répond tout de suite</small></div><button id="bclose" aria-label="Fermer">×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <form id="bform"><input id="bin" placeholder="Écrivez votre question" autocomplete="off" aria-label="Votre question"><button aria-label="Envoyer">↑</button></form>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+/* ---------- Les dessins (en attendant les vraies photos) ---------- */
+let seed = 7;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const sky = (id, a, b) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><radialGradient id="${id}l"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient></defs>`;
+const win = (x, y, w, h, on) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${on ? '#ffd39a' : '#2a303b'}"/>` +
+  (on ? `<rect x="${x}" y="${y + h - 4}" width="${w}" height="4" fill="#f2b06b"/>` : '');
+
+/* scène pour les cartes : villa, creche, cabinet, renov */
+const scene = (type, W, H) => {
+  seed = type.length * 97 + 11;
+  const g = H * .86;
+  let s = sky('s' + type + W, '#1d2330', '#3b2a22');
+  s += `<rect width="${W}" height="${H}" fill="url(#s${type}${W})"/>`;
+  for (let i = 0; i < 30; i++) s += `<circle cx="${rnd() * W}" cy="${rnd() * H * .45}" r="${rnd() * 1.2 + .3}" fill="#fff" opacity="${.3 + rnd() * .5}"/>`;
+  s += `<ellipse cx="${W / 2}" cy="${g - H * .15}" rx="${W * .45}" ry="${H * .3}" fill="url(#s${type}${W}l)" opacity=".3"/>`;
+  s += `<path d="M0 ${g - 30} Q${W * .3} ${g - 70} ${W * .6} ${g - 35} T${W} ${g - 45} V${H} H0z" fill="#232833"/>`;
+  s += `<rect y="${g}" width="${W}" height="${H - g}" fill="#14171d"/>`;
+  const bw = W * .62, bx = (W - bw) / 2;
+  if (type === 'villa') {
+    s += `<rect x="${bx}" y="${g - H * .3}" width="${bw * .6}" height="${H * .3}" fill="#eef0f3"/>`;
+    s += `<rect x="${bx + bw * .35}" y="${g - H * .52}" width="${bw * .65}" height="${H * .22}" fill="#e2e5ea"/>`;
+    s += `<rect x="${bx + bw * .35}" y="${g - H * .3}" width="${bw * .65}" height="4" fill="#c8ccd3"/>`;
+    s += win(bx + 12, g - H * .26, bw * .6 - 24, H * .22, true);
+    s += win(bx + bw * .42, g - H * .48, bw * .5, H * .14, true);
+    s += `<rect x="${bx - 20}" y="${g}" width="${bw + 40}" height="8" fill="#5fb3c9" opacity=".7"/>`;
+  } else if (type === 'creche') {
+    for (let i = 0; i < 3; i++) {
+      const x = bx + i * bw / 3, w = bw / 3 - 6, h = H * (.3 + (i % 2) * .08);
+      s += `<rect x="${x}" y="${g - h}" width="${w}" height="${h}" fill="${['#e9c46a', '#eef0f3', '#d8743a'][i]}"/>`;
+      s += win(x + 10, g - h + 16, w - 20, h * .35, true);
+      s += `<circle cx="${x + w / 2}" cy="${g - h * .3}" r="${w * .12}" fill="#ffd39a"/>`;
+    }
+  } else if (type === 'cabinet') {
+    s += `<rect x="${bx}" y="${g - H * .5}" width="${bw}" height="${H * .5}" fill="#eef0f3"/>`;
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) s += win(bx + 14 + c * (bw - 28) / 5, g - H * .46 + r * H * .14, (bw - 28) / 5 - 8, H * .1, rnd() > .3);
+    s += `<rect x="${bx + bw * .4}" y="${g - H * .08}" width="${bw * .2}" height="${H * .08}" fill="#5fb3c9"/>`;
+    s += `<path d="M${bx + bw / 2 - 8} ${g - H * .58}h16M${bx + bw / 2} ${g - H * .58 - 8}v16" stroke="#d8743a" stroke-width="5"/>`;
+  } else {
+    s += `<rect x="${bx}" y="${g - H * .36}" width="${bw}" height="${H * .36}" fill="#d9cbb8"/>`;
+    s += `<path d="M${bx - 14} ${g - H * .36} L${W / 2} ${g - H * .58} L${bx + bw + 14} ${g - H * .36}z" fill="#9b5a3a"/>`;
+    for (let c = 0; c < 3; c++) s += win(bx + 20 + c * (bw - 40) / 3, g - H * .28, (bw - 40) / 3 - 16, H * .17, c !== 1);
+  }
+  return s;
+};
+const observers = [];
+const paint = (svg, type) => {
+  const draw = () => { const W = svg.clientWidth, H = svg.clientHeight; if (W && H) svg.innerHTML = scene(type, W, H); };
+  const ro = new ResizeObserver(draw);
+  ro.observe(svg);
+  observers.push(ro);
+};
+
+/* ---------- La villa du haut : pièces cliquables ---------- */
+const vsvg = $('villa');
+const lit = [true, false, true, false, false];
+const names = ['Salon', 'Cuisine', 'Chambre', 'Bureau', 'Terrasse'];
+const drawVilla = () => {
+  const W = vsvg.clientWidth, H = vsvg.clientHeight;
+  if (!W || !H) return;
+  seed = 3;
+  const g = H - 2, bw = Math.min(W * .9, 980), bx = (W - bw) / 2;
+  const h1 = H * .4, h2 = H * .32, y1 = g - h1, y2 = y1 - h2;
+  let s = sky('vs', '#14171d', '#2a1f1a');
+  for (let i = 0; i < 40; i++) s += `<circle cx="${rnd() * W}" cy="${rnd() * H * .4}" r="${rnd() + .3}" fill="#fff" opacity="${.2 + rnd() * .4}"/>`;
+  s += `<ellipse cx="${W / 2}" cy="${g}" rx="${W * .55}" ry="${H * .35}" fill="url(#vsl)" opacity="${.12 + lit.filter(Boolean).length * .05}"/>`;
+  const up = { x: bx + bw * .3, w: bw * .62 };
+  s += `<rect x="${bx}" y="${y1}" width="${bw}" height="${h1}" fill="#e9ebef"/>`;
+  s += `<rect x="${up.x}" y="${y2}" width="${up.w}" height="${h2 + 6}" fill="#dfe2e8"/>`;
+  s += `<rect x="${up.x - 10}" y="${y2 - 8}" width="${up.w + 20}" height="10" fill="#c5c9d1"/>`;
+  s += `<rect x="${bx - 10}" y="${y1 - 8}" width="${bw * .3 + 10}" height="10" fill="#c5c9d1"/>`;
+  s += `<rect x="${up.x + up.w * .6}" y="${y2}" width="${up.w * .4}" height="${h2}" fill="#8a5a3c"/>`;
+  for (let i = 0; i < 9; i++) s += `<rect x="${up.x + up.w * .6 + 4 + i * up.w * .4 / 9}" y="${y2 + 6}" width="2" height="${h2 - 12}" fill="#6e452d"/>`;
+  const R = [
+    [bx + 14, y1 + 16, bw * .36, h1 - 30],
+    [bx + bw * .4, y1 + 16, bw * .26, h1 - 30],
+    [up.x + 14, y2 + 14, up.w * .26, h2 - 24],
+    [up.x + up.w * .3, y2 + 14, up.w * .26, h2 - 24],
+    [bx + bw * .7, y1 + 16, bw * .28 - 14, h1 - 30]
+  ];
+  R.forEach((r, i) => {
+    s += `<g class="room" data-i="${i}" role="button" tabindex="0" aria-label="${names[i]} : ${lit[i] ? 'allumé' : 'éteint'}">`;
+    s += `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${lit[i] ? '#ffd8a3' : '#252a35'}"/>`;
+    s += `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3] * .35}" fill="#fff4e0" opacity="${lit[i] ? .5 : 0}"/>`;
+    s += `<line x1="${r[0] + r[2] / 2}" y1="${r[1]}" x2="${r[0] + r[2] / 2}" y2="${r[1] + 14}" stroke="#14171d" stroke-width="1.5"/>`;
+    s += `<circle cx="${r[0] + r[2] / 2}" cy="${r[1] + 18}" r="5" fill="${lit[i] ? '#fff' : '#4a5160'}"/>`;
+    if (r[2] > 70) s += `<text x="${r[0] + 10}" y="${r[1] + r[3] - 10}" font-size="13" font-family="Inter,sans-serif" fill="${lit[i] ? '#5a3a22' : '#7d8492'}">${names[i]}</text>`;
+    s += `</g>`;
+  });
+  s += `<path d="M0 ${g - 4} H${bx + bw * .5}" stroke="#d8743a" stroke-width="3"/><path class="flow" d="M0 ${g - 4} H${bx + bw * .5}" stroke="#ffd39a" stroke-width="3"/>`;
+  s += `<rect x="0" y="${g}" width="${W}" height="2" fill="#2e333d"/>`;
+  vsvg.innerHTML = s;
+};
+const villaRO = new ResizeObserver(drawVilla);
+villaRO.observe(vsvg);
+const toggle = e => {
+  const g = e.target.closest('g.room');
+  if (!g) return;
+  const i = +g.dataset.i;
+  lit[i] = !lit[i];
+  drawVilla();
+  const again = vsvg.querySelector(`g.room[data-i="${i}"]`);
+  if (e.type === 'keydown' && again) again.focus();
+};
+vsvg.addEventListener('click', toggle);
+vsvg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } });
+$('allOn').addEventListener('click', () => {
+  const on = !lit.every(Boolean);
+  lit.forEach((_, i) => setTimeout(() => { lit[i] = on; drawVilla(); }, i * 180));
+  $('allOn').textContent = on ? 'Tout éteindre' : 'Tout allumer';
+});
+
+/* ---------- Diaporama du haut ---------- */
+const heroPics = [['1748063578185-3d68121b11ff', 'Villa contemporaine éclairée'], ['1696393800648-662c06289a5e', 'Grande maison éclairée la nuit'], ['1784559888124-602bb84cc3c7', 'Maison en brique éclairée le soir']];
+$('slides').innerHTML = heroPics.map((p, i) => `<img src="https://images.unsplash.com/photo-${p[0]}?w=2000&q=72&auto=format&fit=crop" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} onerror="this.remove()">`).join('');
+$('dots').innerHTML = heroPics.map((p, i) => `<button type="button" aria-label="Photo ${i + 1} : ${p[1]}"></button>`).join('');
+let slideI = -1, slideT;
+const showSlide = i => {
+  const imgs = $('slides').querySelectorAll('img'), dots = $('dots').querySelectorAll('button');
+  if (!imgs.length) { $('dots').style.display = 'none'; return; }
+  slideI = (i + imgs.length) % imgs.length;
+  imgs.forEach((im, k) => { im.classList.remove('on'); if (k === slideI) { void im.offsetWidth; im.classList.add('on'); } });
+  dots.forEach((d, k) => { d.classList.remove('on'); if (k === slideI) { void d.offsetWidth; d.classList.add('on'); } });
+  clearTimeout(slideT);
+  slideT = setTimeout(() => showSlide(slideI + 1), 6000);
+};
+$('dots').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showSlide([...$('dots').children].indexOf(b)); });
+showSlide(0);
+
+/* ---------- Bandeau défilant ---------- */
+const words = ['Installation neuve', 'Rénovation', 'Domotique', 'Tableaux électriques', 'Locaux professionnels', 'Éclairage', 'Mise en sécurité'];
+$('m1').innerHTML = $('m2').innerHTML = words.map(w => `<span>${w}</span>`).join('');
+
+/* ---------- Photos (Unsplash, licence gratuite). Si elles ne chargent pas, le dessin reste. ---------- */
+const ph = id => `https://images.unsplash.com/photo-${id}?w=1200&q=70&auto=format&fit=crop`;
+const photo = (id, alt) => `<img class="ph" src="${ph(id)}" alt="${alt}" loading="lazy" onload="this.classList.add('in');this.parentNode.querySelector('.tag').textContent='Photo d\\'illustration'" onerror="this.remove()">`;
+const tabPhotos = [['1621905251189-08b45d6a269e', 'Électricien qui installe un câblage'], ['1660330589693-99889d60181e', 'Intervention sur un tableau électrique'], ['1770625467384-304e461ef1be', 'Thermostat connecté réglé au doigt'], ['1771574204208-b47e2d863bc5', 'Salle d\'attente lumineuse']];
+const cardPhotos = { creche: ['1759678444866-e71e5484b0e5', 'Enfant qui joue dans une salle lumineuse'], cabinet: ['1777269749032-d8d458ae594d', 'Couloir de centre médical'], villa: ['1748063578185-3d68121b11ff', 'Villa moderne éclairée de nuit'], renov: ['1784559888124-602bb84cc3c7', 'Maison en brique éclairée le soir'] };
+
+/* ---------- Services en onglets ---------- */
+const services = [
+  ['Installation neuve', 'villa', 'Pour les maisons et villas neuves, Joseph suit le chantier de l\'étude des plans à la mise en service, en lien avec votre architecte.', ['Étude du plan et des besoins', 'Tableau, circuits, prises et éclairage', 'Mise en service et explications']],
+  ['Rénovation', 'renov', 'Une installation ancienne se reprend pièce par pièce, proprement, pour gagner en sécurité et en confort.', ['Diagnostic de l\'existant', 'Remplacement du tableau électrique', 'Mise en sécurité des circuits']],
+  ['Domotique', 'villa', 'Éclairage, volets et chauffage se pilotent d\'un geste ou depuis votre téléphone. Essayez la villa en haut de la page.', ['Éclairage et scénarios', 'Volets roulants pilotés', 'Chauffage programmable']],
+  ['Locaux professionnels', 'cabinet', 'Cabinets médicaux, crèches, bureaux : des installations adaptées à l\'accueil du public, souvent menées avec des architectes.', ['Bâtiments recevant du public', 'Éclairage de travail', 'Coordination avec les autres corps de métier']]
+];
+let cur = 0;
+const showTab = i => {
+  cur = i;
+  $('tabs').innerHTML = services.map((s, k) => `<button role="tab" type="button" aria-selected="${k === i}" data-k="${k}">${s[0]}</button>`).join('');
+  const s = services[i];
+  $('panel').innerHTML = `<div class="txt fade"><h3 style="font-size:clamp(24px,2.6vw,32px)">${s[0]}</h3><p class="lead">${s[2]}</p><ul>${s[3].map(x => `<li>${x}</li>`).join('')}</ul><div class="cta"><a class="btn cu" href="#contact">Parler de mon projet</a></div></div><div class="pic"><svg></svg>${photo(...tabPhotos[i])}<span class="tag">Illustration</span></div>`;
+  paint($('panel').querySelector('svg'), s[1]);
+};
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) showTab(+b.dataset.k); });
+$('tabs').addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { showTab((cur + (e.key === 'ArrowRight' ? 1 : 3)) % 4); $('tabs').querySelector('[aria-selected=true]').focus(); }
+});
+showTab(0);
+
+/* ---------- Réalisations ---------- */
+const projects = [
+  ['creche', 'Lieu d\'accueil', 'Crèche', 'Installation complète d\'un bâtiment qui reçoit des tout-petits.'],
+  ['cabinet', 'Santé', 'Centre de dermatologie', 'Locaux médicaux : éclairage de soin et circuits dédiés.'],
+  ['villa', 'Construction neuve', 'Villa contemporaine', 'Grandes baies, éclairage extérieur et domotique.'],
+  ['renov', 'Rénovation', 'Maison rénovée', 'Reprise complète de l\'électricité d\'une maison ancienne.']
+];
+$('rail').innerHTML = projects.map(p => `<article class="proj"><div class="pic"><svg data-t="${p[0]}"></svg>${photo(...cardPhotos[p[0]])}<span class="tag">Illustration</span></div><div class="b"><span class="chip">${p[1]}</span><h3>${p[2]}</h3><p>${p[3]}</p></div></article>`).join('');
+$('rail').querySelectorAll('svg').forEach(s => paint(s, s.dataset.t));
+const slide = d => $('rail').scrollBy({ left: d * ($('rail').firstElementChild.offsetWidth + 20), behavior: 'smooth' });
+$('prev').addEventListener('click', () => slide(-1));
+$('next').addEventListener('click', () => slide(1));
+$('rail').addEventListener('keydown', e => { if (e.key === 'ArrowRight') slide(1); if (e.key === 'ArrowLeft') slide(-1); });
+
+/* ---------- Confiance ---------- */
+const ok = '<svg viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" stroke="#d8743a" stroke-width="2.6" fill="none"/></svg>';
+$('trust').innerHTML = [
+  ['Devis écrit et détaillé', 'Le prix est posé avant le début des travaux.'],
+  ['Installations aux normes', 'Norme NF C 15-100 et attestation Consuel pour le neuf.'],
+  ['Assurance décennale', '<span class="tbc" title="À confirmer avec Joseph">à confirmer</span> avec Joseph'],
+  ['Partenaire d\'architectes', '18 chantiers menés avec des cabinets toulousains.']
+].map(t => `<div><span class="ico">${ok}</span><span><b>${t[0]}</b><span>${t[1]}</span></span></div>`).join('');
+
+/* ---------- FAQ ---------- */
+$('faqList').innerHTML = [
+  ['Le devis est-il payant ?', 'Joseph se déplace pour voir le chantier et vous remet un devis écrit, poste par poste. Les conditions du déplacement sont précisées au téléphone.'],
+  ['Intervenez-vous en cas de panne ?', 'Pour une panne, coupez le disjoncteur général et appelez Joseph au 06 39 98 12 34. Il vous dira rapidement quand il peut passer.'],
+  ['Faut-il refaire toute l\'électricité d\'une maison ancienne ?', 'Pas toujours. Une visite permet de voir ce qui peut être gardé et ce qui doit être mis en sécurité en priorité, souvent le tableau électrique.'],
+  ['Travaillez-vous avec mon architecte ?', 'Oui, c\'est une grande partie de l\'activité de Joseph Elec : il suit les plans et se coordonne avec les autres artisans du chantier.'],
+  ['Quelles communes couvrez-vous ?', 'Toulouse et l\'est toulousain : L\'Union, Quint-Fonsegrives, Saint-Orens, Montrabé et Toulouse Est.'],
+  ['Peut-on ajouter de la domotique à une maison existante ?', 'Oui, beaucoup de solutions s\'installent sans tout refaire : éclairage, volets et chauffage pilotés depuis un interrupteur ou un téléphone.']
+].map((f, i) => `<details ${i ? '' : 'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* ---------- Méthode ---------- */
+$('steps').innerHTML = [
+  ['Premier contact', 'Par téléphone ou via le formulaire. Vous expliquez votre projet en quelques mots.'],
+  ['Visite sur place', 'Joseph vient voir l\'installation ou les plans pour comprendre vos besoins.'],
+  ['Devis détaillé', 'Un prix écrit, poste par poste, avant le début des travaux.'],
+  ['Chantier soigné', 'Travail propre, mise en service et explications à la fin.']
+].map(s => `<li><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
+
+/* ---------- Contact ---------- */
+$('zone').innerHTML = ['Toulouse', 'Toulouse Est', 'L\'Union', 'Quint-Fonsegrives', 'Saint-Orens', 'Montrabé'].map(z => `<span>${z}</span>`).join('');
+$('types').innerHTML = ['Installation neuve', 'Rénovation', 'Domotique', 'Local pro', 'Autre'].map((t, i) => `<input type="radio" name="type" id="t${i}" ${i ? '' : 'checked'}><label for="t${i}">${t}</label>`).join('');
+$('devis').addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = $('ok');
+  ok.textContent = 'Merci ' + $('f-nom').value + ' ! Sur le site en ligne, votre demande partira directement chez Joseph Elec. Ici, c\'est une maquette : rien n\'a été envoyé.';
+  ok.style.display = 'block';
+});
+
+/* ---------- Chatbot (mots-clés, sans IA pour l'instant) ---------- */
+const rules = [
+  [['urgence', 'urgent', 'panne', 'coupure', 'plus de courant', 'disjonct', 'saute'], 'En cas de panne, coupez le disjoncteur général puis appelez Joseph au 06 39 98 12 34.'],
+  [['prix', 'tarif', 'combien', 'coût', 'cout', 'cher'], 'Chaque chantier est différent : Joseph passe voir et vous remet un devis écrit, poste par poste, avant de commencer.'],
+  [['devis', 'rdv', 'rendez'], 'Pour un devis, remplissez le formulaire en bas de la page ou appelez le 05 36 49 12 34.'],
+  [['horaire', 'heure', 'ouvert', 'dimanche', 'samedi', 'joindre'], 'Joseph Elec est ouvert du lundi au vendredi, de 8 h à 18 h. Bureau : 05 36 49 12 34, portable : 06 39 98 12 34.'],
+  [['zone', 'ville', 'où', 'déplace', 'deplace', 'secteur', 'toulouse'], 'Joseph Elec est installé à Toulouse, 12 rue de l\'Exemple, et intervient autour de Toulouse Est.'],
+  [['domotique', 'connect', 'volet', 'automat'], 'Joseph installe la domotique : éclairage, volets et chauffage pilotés à distance. Essayez la villa en haut de la page !'],
+  [['bureau', 'cabinet', 'local', 'commerce', 'crèche', 'creche', 'architecte', 'professionnel'], 'Joseph Elec équipe aussi les locaux professionnels (crèche, cabinet médical, bureaux), souvent avec des architectes.'],
+  [['norme', 'rénov', 'renov', 'vieille', 'ancien', 'tableau'], 'Joseph rénove les installations anciennes et les remet en sécurité. Une visite permet de faire le point.'],
+  [['neuf', 'neuve', 'construction', 'villa', 'maison'], 'Pour une maison neuve, Joseph suit le chantier de l\'étude des plans à la mise en service.'],
+  [['bonjour', 'salut', 'hello', 'coucou'], 'Bonjour ! Comment puis-je vous aider ?'],
+  [['merci'], 'Avec plaisir ! Bonne journée.']
+];
+const answer = q => {
+  const t = q.toLowerCase();
+  const hit = rules.find(r => r[0].some(k => t.includes(k)));
+  return hit ? hit[1] : 'Je n\'ai pas bien compris. Je peux vous parler d\'installation, de rénovation, de domotique ou de devis. Ou appelez Joseph au 06 39 98 12 34.';
+};
+const msgs = $('msgs');
+const say = (text, who) => {
+  const d = document.createElement('div');
+  d.className = 'm ' + who;
+  d.textContent = text;
+  msgs.appendChild(d);
+  msgs.scrollTop = msgs.scrollHeight;
+  return d;
+};
+const ask = q => {
+  say(q, 'u');
+  const t = say('', 'b');
+  t.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+  msgs.scrollTop = msgs.scrollHeight;
+  setTimeout(() => { t.textContent = answer(q); msgs.scrollTop = msgs.scrollHeight; }, 700);
+};
+const bot = $('bot');
+let started = false;
+$('bopen').addEventListener('click', () => {
+  bot.classList.toggle('on');
+  if (!started) { started = true; say('Bonjour ! Je suis l\'assistant de Joseph Elec. Une question sur une installation, une rénovation ou la domotique ?', 'b'); }
+  if (bot.classList.contains('on')) $('bin').focus();
+});
+$('bclose').addEventListener('click', () => bot.classList.remove('on'));
+$('chips').innerHTML = ['J\'ai une panne', 'Domotique', 'Maison neuve', 'Demander un devis'].map(c => `<button type="button">${c}</button>`).join('');
+$('chips').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+$('bform').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = $('bin').value.trim();
+  if (v) { ask(v); $('bin').value = ''; }
+});
+}
+</script>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<script>
+(()=>{const s=document.getElementById('spot');if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const G=[...document.querySelectorAll('.panel,.quote,.proj,.steps li,.coords a,.coords div,.tabs button,.btn.line,.arrows button,.stats div')];G.forEach(e=>e.classList.add('glow'));
+let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y,dirty=false;
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;dirty=true;s.classList.add('on');document.body.classList.add('glowon');s.classList.toggle('big',!!e.target.closest('a,button,.btn'))},{passive:true});
+addEventListener('scroll',()=>{dirty=true},{passive:true});
+document.addEventListener('pointerleave',()=>{s.classList.remove('on');document.body.classList.remove('glowon')});
+(function f(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;s.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
+if(dirty){dirty=false;for(const e of G){const r=e.getBoundingClientRect();if(r.bottom<-250||r.top>innerHeight+250)continue;e.style.setProperty('--mx',(x-r.left)+'px');e.style.setProperty('--my',(y-r.top)+'px')}}
+requestAnimationFrame(f)})();})();
+</script>
+</body>
+</html>
