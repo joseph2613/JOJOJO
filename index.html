@@ -569,11 +569,35 @@ $('steps').innerHTML = [
 /* ---------- Contact ---------- */
 $('zone').innerHTML = ['Toulouse', 'Toulouse Est', 'L\'Union', 'Quint-Fonsegrives', 'Saint-Orens', 'Montrabé'].map(z => `<span>${z}</span>`).join('');
 $('types').innerHTML = ['Installation neuve', 'Rénovation', 'Domotique', 'Local pro', 'Autre'].map((t, i) => `<input type="radio" name="type" id="t${i}" ${i ? '' : 'checked'}><label for="t${i}">${t}</label>`).join('');
-$('devis').addEventListener('submit', e => {
+/* Formulaire de devis : envoyé par e-mail via FormSubmit (formsubmit.co) */
+const FORM_MAIL = 'https://formsubmit.co/ajax/josephaziza26@gmail.com';
+$('devis').addEventListener('submit', async e => {
   e.preventDefault();
-  const ok = $('ok');
-  ok.textContent = 'Merci ' + $('f-nom').value + ' ! Sur le site en ligne, votre demande partira directement chez Joseph Elec. Ici, c\'est une maquette : rien n\'a été envoyé.';
+  const ok = $('ok'), btn = e.target.querySelector('button[type=submit]');
+  const type = (document.querySelector('input[name=type]:checked') || {}).id;
+  const typeTxt = type ? document.querySelector('label[for=' + type + ']').textContent : '';
+  btn.disabled = true; btn.textContent = 'Envoi en cours…';
+  try {
+    const r = await fetch(FORM_MAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'Nouvelle demande de devis : ' + $('f-nom').value,
+        _template: 'table',
+        Nom: $('f-nom').value,
+        'Téléphone': $('f-tel').value,
+        'Type de travaux': typeTxt,
+        Projet: $('f-msg').value || '(non précisé)'
+      })
+    });
+    if (!r.ok) throw new Error(r.status);
+    ok.textContent = 'Merci ' + $('f-nom').value + ' ! Votre demande est bien envoyée, Joseph vous rappelle très vite.';
+    e.target.reset();
+  } catch (err) {
+    ok.textContent = 'Oups, l\'envoi n\'a pas marché. Réessayez dans un instant.';
+  }
   ok.style.display = 'block';
+  btn.disabled = false; btn.textContent = 'Envoyer ma demande';
 });
 
 /* ---------- Chatbot (mots-clés, sans IA pour l'instant) ---------- */
